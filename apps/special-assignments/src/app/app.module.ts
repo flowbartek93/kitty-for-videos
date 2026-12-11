@@ -4,6 +4,7 @@ import { SupabaseModule } from 'backend-supabase';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { SpecialOperationsModule } from 'special-operations';
+import Joi from 'joi';
 
 @Module({
   imports: [
@@ -11,7 +12,17 @@ import { SpecialOperationsModule } from 'special-operations';
       //praca z .env
       envFilePath: '.env',
       isGlobal: true,
-      // validationSchema: Joi.object({ SUPABASE_URL: Joi.required(), SUPABASE_KEY: Joi.required() }),
+      validationSchema: Joi.object({
+        SUPABASE_URL: Joi.string().uri().required(),
+        SUPABASE_KEY: Joi.string().required(),
+        SUPABASE_SERVICE_ROLE_KEY: Joi.string().required(),
+        STRIPE_SECRET_KEY: Joi.string()
+          .pattern(/^sk_(test|live)_/)
+          .required(),
+        STRIPE_WEBHOOK_SECRET: Joi.string()
+          .pattern(/^whsec_/)
+          .required(),
+      }),
     }),
     SupabaseModule.forRootAsync({
       useFactory: (config: ConfigService) => {
