@@ -8,7 +8,6 @@ import { CampaignFactory, SupabaseCampaignInsert, SupabaseCampaignRecord } from 
 export class CampaignsApiService {
   private supabase = inject(SupabaseClientService);
   private authStore = inject(AuthStore);
-  private paymentSrv = inject(AuthStore);
 
   public session = this.authStore.currentSession;
 

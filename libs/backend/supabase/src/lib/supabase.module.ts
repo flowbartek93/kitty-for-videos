@@ -1,4 +1,4 @@
-import { ConfigurableModuleBuilder, Module, Provider, Scope } from '@nestjs/common';
+import { ConfigurableModuleBuilder, Global, Module, Provider, Scope } from '@nestjs/common';
 import { SUPABASE_CLIENT, SUPABASE_USER_CLIENT } from './shared/supabase.const';
 import { createClient } from '@supabase/supabase-js';
 import { SupabaseService } from './shared/supabase.service';
@@ -37,6 +37,7 @@ const supapaseUserProvider: Provider = {
   scope: Scope.REQUEST,
 };
 
+@Global()
 @Module({
   controllers: [],
   providers: [supapaseProvider, supapaseUserProvider, SupabaseService],
