@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { SupabaseModule } from '@twoj-scope/backend/supabase'; // <-- użyj aliasu ścieżki z tsconfig.base.json
+import { SupabaseModule } from 'backend-supabase';
 import { PaymentsController } from './payments.controller';
 import { PaymentsService } from './payments.service';
 

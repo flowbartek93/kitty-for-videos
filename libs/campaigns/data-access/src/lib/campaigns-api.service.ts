@@ -8,6 +8,7 @@ import { CampaignFactory, SupabaseCampaignInsert, SupabaseCampaignRecord } from 
 export class CampaignsApiService {
   private supabase = inject(SupabaseClientService);
   private authStore = inject(AuthStore);
+  private paymentSrv = inject(AuthStore);
 
   public session = this.authStore.currentSession;
 
@@ -56,6 +57,8 @@ export class CampaignsApiService {
   }
 
   createParticipant(selectedId: string) {
+    //tutaj będzie neścik
+
     const currentUserId = this.session()?.user.id;
 
     return from(
