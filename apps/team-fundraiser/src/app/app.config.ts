@@ -7,6 +7,7 @@ import { CampaignsStore } from 'campaigns-data-access';
 import { environment } from '../environments/environment';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { authInterceptor } from 'auth';
+import { provideApi } from 'api-client';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -14,6 +15,7 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withInterceptors([authInterceptor])),
     provideRouter(appRoutes),
     CampaignsStore,
+    provideApi(environment.apiUrl),
     provideSupabaseConfig({
       url: environment.supabaseUrl,
       key: environment.supabaseKey,

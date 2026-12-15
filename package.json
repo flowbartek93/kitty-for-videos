@@ -5,7 +5,8 @@
   "scripts": {
     "build:prod": "npx nx build team-fundraiser --configuration=production --base-href=/kitty-for-videos/",
     "postbuild:prod": "cp dist/apps/team-fundraiser/browser/index.html dist/apps/team-fundraiser/browser/404.html",
-    "deploy": "npm run build:prod && npm run postbuild:prod"
+    "deploy": "npm run build:prod && npm run postbuild:prod",
+    "api:generate": "openapi-generator-cli generate -i http://localhost:3000/swagger/json -g typescript-angular -o libs/shared/api-client/src/lib/generated"
   },
   "private": true,
   "dependencies": {

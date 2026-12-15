@@ -16,6 +16,7 @@
     "skipDefaultLibCheck": true,
     "paths": {
       "shared": ["./libs/shared/src/index.ts"],
+      "api-client": ["./libs/shared/api-client/src/index.ts"],
       "auth": ["./libs/auth/src/index.ts"],
       "campaigns-data-access": ["./libs/campaigns/data-access/src/index.ts"],
       "@env/*": ["./apps/team-fundraiser/src/environments/*"],

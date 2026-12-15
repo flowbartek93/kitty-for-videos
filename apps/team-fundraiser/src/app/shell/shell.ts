@@ -1,7 +1,7 @@
-import { HttpClient } from '@angular/common/http';
 import { Component, inject } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
-import { mapToProperCurrencies, NbpTable } from 'shared';
+import { mapToProperCurrencies } from 'shared';
+import { AppService as ApiService } from 'api-client';
 import { AuthService } from 'auth';
 import { CampaignsStore } from 'campaigns-data-access';
 import { SidebarComponent, TopBar } from 'layout-ui';
@@ -18,7 +18,7 @@ export class ShellComponent {
   private authSrv = inject(AuthService);
   private router = inject(Router);
   private campaignsStore = inject(CampaignsStore);
-  private httpClient = inject(HttpClient);
+  private api = inject(ApiService);
   readonly userStore = inject(UserStore);
   readonly notificationsStore = inject(NotificationsStore);
 
@@ -26,8 +26,8 @@ export class ShellComponent {
     this.campaignsStore.loadAllCampaigns();
     this.campaignsStore.loadAllParticipants();
 
-    this.httpClient.get<NbpTable[]>('http://localhost:3000/api/currencies').subscribe({
-      next: (res: NbpTable[]) => {
+    this.api.getCurrencies().subscribe({
+      next: (res) => {
         const response = res[0].rates;
         const currenciesModel = mapToProperCurrencies(response);
 

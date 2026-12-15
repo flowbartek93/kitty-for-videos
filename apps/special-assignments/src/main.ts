@@ -22,7 +22,10 @@ async function bootstrap() {
     .addTag('specialops')
     .build();
 
-  const documentFactory = () => SwaggerModule.createDocument(app, config);
+  const documentFactory = () =>
+    SwaggerModule.createDocument(app, config, {
+      operationIdFactory: (_controllerKey: string, methodKey: string) => methodKey,
+    });
   SwaggerModule.setup('swagger', app, documentFactory, {
     jsonDocumentUrl: '/swagger/json',
   });
